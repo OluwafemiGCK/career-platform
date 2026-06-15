@@ -1,0 +1,116 @@
+// careers.js
+// Seed data for career matching. The `jobSearchSlug` field is used to build
+// live deep-links to job boards (always current — no scraping needed for v1).
+
+export const careers = [
+  {
+    id: 'c001', title: 'Software Developer', sector: 'Technology', demandLevel: 'Very High',
+    salary: { entry: '150,000–350,000', mid: '400,000–1,200,000' },
+    requiredSkills: ['Programming (JavaScript/Python/Java)', 'Git', 'Problem Solving', 'Databases'],
+    educationLevel: ['BSc Computer Science', 'BSc Engineering', 'Non-CS with bootcamp/certification'],
+    matchingInterests: ['technology', 'problem-solving', 'building things', 'logic'],
+    courses: [
+      { name: '3MTT Software Development Track', provider: 'Federal Govt (3MTT)', cost: 'Free', link: 'https://3mtt.nitda.gov.ng' },
+      { name: 'ALX Software Engineering Programme', provider: 'ALX Africa', cost: 'Scholarship-based', link: 'https://www.alxafrica.com' },
+      { name: 'Meta Front-End Developer Certificate', provider: 'Coursera', cost: '~$49/month', link: 'https://www.coursera.org' },
+    ],
+    hiringCompanies: ['Moniepoint', 'Flutterwave', 'Paystack', 'Branch International', 'Andela', 'Bradfield Consulting', 'Field Intelligence', 'eHealth4everyone', 'ByteWorks', 'Gate84'],
+    growthNote: 'High demand across fintech, telecoms, and remote international roles. Lagos and Abuja have the most openings. Watch TechCabal and Techpoint Africa for funding-round-driven hiring spikes.',
+    jobSearchSlug: 'software-developer',
+  },
+  {
+    id: 'c002', title: 'Data Analyst', sector: 'Technology / Finance', demandLevel: 'Very High',
+    salary: { entry: '150,000–300,000', mid: '350,000–900,000' },
+    requiredSkills: ['Excel', 'SQL', 'Data Visualization', 'Statistics', 'Power BI/Tableau'],
+    educationLevel: ['Any numerate degree (Statistics, Economics, Engineering, Sciences)'],
+    matchingInterests: ['numbers', 'research', 'patterns', 'business'],
+    courses: [
+      { name: '3MTT Data Science/Analysis Track', provider: 'Federal Govt (3MTT)', cost: 'Free', link: 'https://3mtt.nitda.gov.ng' },
+      { name: 'Google Data Analytics Certificate', provider: 'Coursera', cost: '~$49/month', link: 'https://www.coursera.org' },
+    ],
+    hiringCompanies: ['Flutterwave', 'Paystack', 'Moniepoint', 'Kuda Bank', 'PiggyVest', 'GTBank', 'Access Bank', 'Zenith Bank', 'Fidelity Bank', 'MTN Nigeria'],
+    growthNote: 'Banks, fintechs, and telcos (MTN, GTBank, Flutterwave) hire heavily for this role.',
+    jobSearchSlug: 'data-analyst',
+  },
+  {
+    id: 'c003', title: 'Digital Marketer', sector: 'Media / Marketing', demandLevel: 'High',
+    salary: { entry: '100,000–250,000', mid: '300,000–700,000' },
+    requiredSkills: ['Social Media Management', 'SEO', 'Content Creation', 'Analytics (Meta/Google Ads)', 'Copywriting'],
+    educationLevel: ['Any degree', 'Mass Communication preferred but not required'],
+    matchingInterests: ['creativity', 'communication', 'social media', 'marketing'],
+    courses: [
+      { name: 'Google Digital Marketing & E-commerce Certificate', provider: 'Coursera', cost: '~$49/month', link: 'https://www.coursera.org' },
+      { name: 'Meta Social Media Marketing Certificate', provider: 'Coursera', cost: '~$49/month', link: 'https://www.coursera.org' },
+    ],
+    hiringCompanies: ['Jumia', 'Konga', 'Big Cabal Media', 'Wild Fusion', 'Nigerian Breweries', 'Bolt Nigeria', 'Gokada', 'TechCabal', 'Stears'],
+    growthNote: 'Every SME and startup in Nigeria needs this skill — high freelance demand too.',
+    jobSearchSlug: 'digital-marketing',
+  },
+  {
+    id: 'c004', title: 'Customer Service / Operations (Fintech)', sector: 'Finance / Technology', demandLevel: 'High',
+    salary: { entry: '100,000–200,000', mid: '250,000–500,000' },
+    requiredSkills: ['Communication', 'Problem Solving', 'Basic Computer Literacy', 'CRM Tools'],
+    educationLevel: ['Any degree or HND'],
+    matchingInterests: ['people', 'communication', 'support', 'finance'],
+    courses: [
+      { name: 'Customer Service Fundamentals', provider: 'Coursera', cost: 'Free trial', link: 'https://www.coursera.org' },
+    ],
+    hiringCompanies: ['OPay', 'Moniepoint', 'PalmPay', 'Kuda Bank', 'PiggyVest', 'Paga', 'Carbon'],
+    growthNote: 'Fintechs like OPay, Moniepoint, PalmPay are rapidly hiring for support roles in Lagos and regional offices.',
+    jobSearchSlug: 'customer-service',
+  },
+  {
+    id: 'c005', title: 'Agricultural Extension Officer / Agritech Specialist', sector: 'Agriculture', demandLevel: 'High',
+    salary: { entry: '100,000–200,000', mid: '250,000–450,000' },
+    requiredSkills: ['Agronomy Knowledge', 'Data Collection', 'Community Engagement', 'Basic Tech Literacy'],
+    educationLevel: ['BSc/HND Agriculture, Agric Economics, Crop Science, or related'],
+    matchingInterests: ['agriculture', 'fieldwork', 'sustainability', 'rural development'],
+    courses: [
+      { name: 'IITA Youth Agripreneurs Programme', provider: 'IITA', cost: 'Free', link: 'https://www.iita.org' },
+    ],
+    hiringCompanies: ['Thrive Agric', 'AFEX', 'Babban Gona', 'IITA', 'Ministry of Agriculture (Federal/State)'],
+    growthNote: 'Government and agritech startups (Thrive Agric, AFEX, Babban Gona) actively recruit graduates for field and tech-support roles.',
+    jobSearchSlug: 'agriculture',
+  },
+  {
+    id: 'c006', title: 'Healthcare Professional (Nursing/Lab Science)', sector: 'Healthcare', demandLevel: 'Very High',
+    salary: { entry: '150,000–300,000', mid: '300,000–700,000' },
+    requiredSkills: ['Clinical Skills', 'Patient Care', 'Lab Techniques', 'Licensing (NMCN/MLSCN)'],
+    educationLevel: ['BSc/BNSc Nursing, Medical Lab Science, or related'],
+    matchingInterests: ['healthcare', 'helping people', 'science'],
+    courses: [
+      { name: 'Professional licensing exam prep (NMCN/MLSCN)', provider: 'Professional bodies', cost: 'Varies', link: '' },
+    ],
+    hiringCompanies: ['Lagos University Teaching Hospital (LUTH)', 'National Hospital Abuja', 'Reliance HMO', 'LifeBank', 'Helium Health', 'HealthPlus', 'MDaaS Global'],
+    growthNote: 'Severe domestic shortage and high international demand (UK, Canada, Saudi) for licensed Nigerian healthcare workers.',
+    jobSearchSlug: 'nursing',
+  },
+  {
+    id: 'c007', title: 'Project Management Professional', sector: 'Cross-sector', demandLevel: 'High',
+    salary: { entry: '180,000–350,000', mid: '400,000–900,000' },
+    requiredSkills: ['Planning & Scheduling', 'Communication', 'Risk Management', 'Tools (Trello, MS Project, Asana)'],
+    educationLevel: ['Any degree, often combined with experience or PM certification'],
+    matchingInterests: ['organization', 'leadership', 'business', 'coordination'],
+    courses: [
+      { name: 'Google Project Management Certificate', provider: 'Coursera', cost: '~$49/month', link: 'https://www.coursera.org' },
+      { name: 'CAPM Certification', provider: 'PMI', cost: 'Exam fee', link: 'https://www.pmi.org' },
+    ],
+    hiringCompanies: ['MTN Nigeria', 'TotalEnergies', 'Dangote Group', 'Fosad Consulting', 'Andela', 'Various NGOs (Abuja-based)'],
+    growthNote: 'NGOs, construction, telecoms and tech firms all need PM talent, especially in Abuja and Lagos.',
+    jobSearchSlug: 'project-management',
+  },
+  {
+    id: 'c008', title: 'Graphic/UI-UX Designer', sector: 'Technology / Creative', demandLevel: 'High',
+    salary: { entry: '120,000–280,000', mid: '300,000–800,000' },
+    requiredSkills: ['Figma/Adobe XD', 'Visual Design Principles', 'User Research', 'Prototyping'],
+    educationLevel: ['Any degree', 'Self-taught/bootcamp acceptable'],
+    matchingInterests: ['creativity', 'design', 'technology', 'visual arts'],
+    courses: [
+      { name: '3MTT UI/UX Design Track', provider: 'Federal Govt (3MTT)', cost: 'Free', link: 'https://3mtt.nitda.gov.ng' },
+      { name: 'Google UX Design Certificate', provider: 'Coursera', cost: '~$49/month', link: 'https://www.coursera.org' },
+    ],
+    hiringCompanies: ['Reliance HMO', 'Helium Health', 'Zenith Bank', 'Nigerian Breweries', 'Maliyo Games', 'Big Cabal Media', 'uLesson', 'Jumia'],
+    growthNote: 'Startups and digital agencies across Lagos, Abuja, and remote-first companies hire heavily.',
+    jobSearchSlug: 'ui-ux-designer',
+  },
+];
