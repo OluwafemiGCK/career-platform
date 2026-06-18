@@ -1,18 +1,21 @@
 // jobBoards.js
-// Phase 1 "live job listings" — instead of storing job postings (which go
-// stale in days), we build search URLs to major Nigerian job boards.
-// These are always current because the user lands on a live search.
+// "Live job listings" — instead of storing job postings (which go stale in
+// days), build search URLs to major Nigerian job boards, optionally filtered
+// by the user's preferred state/city. Always current at click-time.
 
 export function buildJobBoardLinks(career, location = '') {
   const query = encodeURIComponent(career.title);
   const loc = location ? encodeURIComponent(location) : '';
 
+  // Indeed/LinkedIn expect "Lagos, Nigeria" style locations
+  const locFull = location ? encodeURIComponent(`${location}, Nigeria`) : 'Nigeria';
+
   return [
     {
       name: 'MyJobMag',
       url: career.jobSearchSlug
-        ? `https://www.myjobmag.com/jobs-by-title/${career.jobSearchSlug}`
-        : `https://www.myjobmag.com/search/jobs?q=${query}`,
+        ? `https://www.myjobmag.com/jobs-by-title/${career.jobSearchSlug}${loc ? `?location=${loc}` : ''}`
+        : `https://www.myjobmag.com/search/jobs?q=${query}${loc ? `&location=${loc}` : ''}`,
     },
     {
       name: 'Jobberman',
@@ -20,11 +23,11 @@ export function buildJobBoardLinks(career, location = '') {
     },
     {
       name: 'Indeed Nigeria',
-      url: `https://ng.indeed.com/jobs?q=${query}${loc ? `&l=${loc}` : ''}`,
+      url: `https://ng.indeed.com/jobs?q=${query}&l=${locFull}`,
     },
     {
       name: 'LinkedIn',
-      url: `https://www.linkedin.com/jobs/search/?keywords=${query}&location=Nigeria`,
+      url: `https://www.linkedin.com/jobs/search/?keywords=${query}&location=${locFull}`,
     },
     {
       name: 'HotNigerianJobs',

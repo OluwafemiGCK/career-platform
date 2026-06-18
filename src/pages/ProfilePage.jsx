@@ -2,13 +2,19 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Chip from '../components/Chip.jsx';
 import { COLORS } from '../theme.js';
+import { NIGERIAN_STATES } from '../data/states.js';
 
 const INTEREST_OPTIONS = [
   'technology', 'numbers', 'creativity', 'communication', 'healthcare',
   'agriculture', 'business', 'design', 'research', 'people', 'fieldwork',
+  'engineering', 'law', 'education', 'science', 'social media', 'finance',
+  'hands-on work', 'organization', 'community', 'sustainability', 'security',
+  'logistics', 'hospitality', 'writing', 'visual arts', 'persuasion', 'coordination',
 ];
 
 const EXPERIENCE_OPTIONS = ['Student', 'Fresh Graduate', '1-2 years', '3+ years'];
+const NYSC_OPTIONS = ['Not applicable / Still in school', 'Awaiting NYSC', 'Currently serving (NYSC)', 'NYSC completed'];
+const SALARY_OPTIONS = ['Under ₦100,000', '₦100,000 – ₦250,000', '₦250,000 – ₦500,000', '₦500,000+', 'No preference'];
 
 export default function ProfilePage() {
   const navigate = useNavigate();
@@ -16,6 +22,9 @@ export default function ProfilePage() {
   const [education, setEducation] = useState('');
   const [interests, setInterests] = useState([]);
   const [experience, setExperience] = useState('Fresh Graduate');
+  const [state, setState] = useState('');
+  const [nyscStatus, setNyscStatus] = useState('');
+  const [salaryExpectation, setSalaryExpectation] = useState('');
 
   const toggleInterest = (i) =>
     setInterests((prev) => (prev.includes(i) ? prev.filter((x) => x !== i) : [...prev, i]));
@@ -26,8 +35,10 @@ export default function ProfilePage() {
       interests,
       educationLevel: education.trim(),
       experienceLevel: experience,
+      state,
+      nyscStatus,
+      salaryExpectation,
     };
-    // Pass via sessionStorage to keep URLs clean (no backend needed yet)
     sessionStorage.setItem('careerProfile', JSON.stringify(profile));
     navigate('/results');
   };
@@ -44,6 +55,8 @@ export default function ProfilePage() {
     fontFamily: 'inherit',
     outline: 'none',
   };
+
+  const selectStyle = { ...inputStyle, appearance: 'none', cursor: 'pointer' };
 
   const labelStyle = { fontSize: 15, fontWeight: 700, color: COLORS.ink, marginTop: 24, marginBottom: 6, display: 'block' };
   const hintStyle = { fontSize: 12, color: COLORS.inkSoft, marginBottom: 8, display: 'block' };
@@ -89,6 +102,29 @@ export default function ProfilePage() {
       <div>
         {EXPERIENCE_OPTIONS.map((opt) => (
           <Chip key={opt} label={opt} active={experience === opt} color={COLORS.green} onClick={() => setExperience(opt)} />
+        ))}
+      </div>
+
+      <label style={labelStyle}>NYSC status</label>
+      <div>
+        {NYSC_OPTIONS.map((opt) => (
+          <Chip key={opt} label={opt} active={nyscStatus === opt} color={COLORS.green} onClick={() => setNyscStatus(opt)} />
+        ))}
+      </div>
+
+      <label style={labelStyle}>Preferred location (state)</label>
+      <span style={hintStyle}>We'll use this to tailor job search links to your area</span>
+      <select style={selectStyle} value={state} onChange={(e) => setState(e.target.value)}>
+        <option value="">Any location / Nationwide</option>
+        {NIGERIAN_STATES.map((s) => (
+          <option key={s} value={s}>{s}</option>
+        ))}
+      </select>
+
+      <label style={labelStyle}>Salary expectation (monthly)</label>
+      <div>
+        {SALARY_OPTIONS.map((opt) => (
+          <Chip key={opt} label={opt} active={salaryExpectation === opt} color={COLORS.ember} onClick={() => setSalaryExpectation(opt)} />
         ))}
       </div>
 

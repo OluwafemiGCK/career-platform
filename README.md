@@ -4,6 +4,21 @@ A React + Vite web app that matches Nigerian undergraduates, fresh graduates,
 and job seekers to careers, courses, scholarships, and live job listings
 based on their skills, interests, education, and the current labour market.
 
+## What's included in this version
+
+- **35 careers** spanning Technology, Engineering, Finance/Business, Law,
+  Agriculture/Environment, Healthcare, Education, Media/Creative, Sciences,
+  Logistics/Trades, Government/Social Sciences, and Hospitality — covering
+  most common Nigerian undergraduate degree programmes.
+- **Richer profile form**: skills, education, interests (28 options),
+  experience level, NYSC status, preferred state (36 states + FCT), and
+  salary expectation.
+- **Location-aware job search links**: job board deep-links (MyJobMag,
+  Jobberman, Indeed, LinkedIn, HotNigerianJobs) are filtered by the user's
+  preferred state where supported.
+- **Salary-aware matching**: the scoring engine considers whether a career's
+  entry-level salary range overlaps with the user's stated expectation.
+
 ## Run locally
 
 ```bash

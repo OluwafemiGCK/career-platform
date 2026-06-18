@@ -36,7 +36,8 @@ export default function ResultsPage() {
         Career paths for you
       </h1>
       <p style={{ fontSize: 14, color: COLORS.inkSoft, lineHeight: 1.5, margin: '0 0 24px' }}>
-        Ranked by fit with your skills, interests, and current demand in Nigeria.
+        Ranked by fit with your skills, interests, and current demand in Nigeria
+        {profile.state ? `, with job links focused on ${profile.state}` : ''}.
       </p>
 
       {matches.map((item, index) => (

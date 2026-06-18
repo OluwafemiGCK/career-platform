@@ -10,6 +10,7 @@ export default function CareerDetailPage() {
   const navigate = useNavigate();
   const [career, setCareer] = useState(null);
   const [reasons, setReasons] = useState([]);
+  const [userState, setUserState] = useState('');
 
   useEffect(() => {
     const base = getCareerById(id);
@@ -25,13 +26,14 @@ export default function CareerDetailPage() {
       const profile = JSON.parse(stored);
       const matched = matchCareers(profile, 8).find((c) => c.id === id);
       if (matched) setReasons(matched._reasons);
+      if (profile.state) setUserState(profile.state);
     }
   }, [id, navigate]);
 
   if (!career) return null;
 
   const opps = getOpportunitiesForCareer(career.id);
-  const jobBoards = buildJobBoardLinks(career);
+  const jobBoards = buildJobBoardLinks(career, userState);
 
   return (
     <div style={{ padding: 24, maxWidth: 640, margin: '0 auto' }}>
@@ -80,8 +82,10 @@ export default function CareerDetailPage() {
           ))}
         </div>
         <div style={{ fontSize: 12, color: COLORS.inkSoft, lineHeight: 1.4 }}>
-          These links open a live, up-to-date search for "{career.title}" roles in Nigeria —
-          always current, unlike a fixed list of postings.
+          These links open a live, up-to-date search for "{career.title}" roles
+          {userState ? ` in ${userState}` : ' in Nigeria'} — always current,
+          unlike a fixed list of postings.
+          {!userState && ' Set a preferred state on the profile page to narrow results by location.'}
         </div>
       </Section>
 
